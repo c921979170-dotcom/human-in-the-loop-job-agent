@@ -1,0 +1,31 @@
+appId: local.boss-auto-apply.control-center
+productName: BOSS Auto Apply Control Center
+copyright: Copyright © 2026
+directories:
+  app: packages/desktop
+  output: release/desktop
+electronDist: node_modules/electron/dist
+asar: true
+npmRebuild: false
+asarUnpack:
+  - node_modules/better-sqlite3/**/*
+files:
+  - dist/**/*
+  - bootstrap.cjs
+  - package.json
+extraMetadata:
+  name: boss-auto-apply-control-center
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: BossAutoApply-Setup-${version}.${ext}
+  forceCodeSigning: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: BOSS 投递控制台

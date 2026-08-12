@@ -1,0 +1,26 @@
+{
+  "name": "@boss-auto/desktop",
+  "version": "0.1.0",
+  "description": "Local Windows control center for paced BOSS job screening and application delivery",
+  "author": "Local BOSS Auto Apply Project",
+  "private": true,
+  "type": "module",
+  "main": "bootstrap.cjs",
+  "scripts": {
+    "build": "tsc -b && vite build --config vite.config.ts",
+    "start": "electron .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@boss-auto/shared": "*",
+    "better-sqlite3": "^12.11.1",
+    "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/ws": "^8.18.1",
+    "electron": "^43.1.1",
+    "jsdom": "^29.1.1",
+    "vite": "^8.1.4"
+  }
+}

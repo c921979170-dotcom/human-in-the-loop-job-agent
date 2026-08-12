@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOSS 投递控制台配对</title>
+    <style>
+      body { margin: 0; padding: 32px; font: 14px/1.6 system-ui, sans-serif; color: #173337; background: #f2f8f8; }
+      main { max-width: 620px; margin: auto; padding: 28px; border: 1px solid #cfe0df; border-radius: 16px; background: white; }
+      label { display: block; margin: 14px 0 4px; font-weight: 650; }
+      input { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #aec8c6; border-radius: 8px; }
+      button { margin-top: 20px; padding: 10px 18px; border: 0; border-radius: 8px; color: white; background: #087f7a; cursor: pointer; }
+      #status { min-height: 24px; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>连接本地投递控制台</h1>
+      <p>以下内容从桌面程序生成的 pairing.json 复制。令牌只保存在本机扩展存储中。</p>
+      <form id="pairing-form">
+        <label for="port">端口</label><input id="port" name="port" type="number" min="1" max="65535" required />
+        <label for="token">配对令牌</label><input id="token" name="token" type="password" autocomplete="off" required />
+        <label for="session">会话 ID</label><input id="session" name="session" autocomplete="off" required />
+        <button type="submit">保存并连接</button>
+      </form>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

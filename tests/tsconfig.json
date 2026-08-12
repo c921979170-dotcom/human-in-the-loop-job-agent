@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": ".",
+    "outDir": "../dist-tests",
+    "tsBuildInfoFile": "../dist-tests/.tsbuildinfo"
+  },
+  "include": ["fixtures/**/*.ts", "e2e/**/*.ts"],
+  "references": [
+    { "path": "../packages/shared" },
+    { "path": "../packages/desktop" }
+  ]
+}

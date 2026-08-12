@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "esModuleInterop": true,
+    "rootDir": ".",
+    "outDir": "../dist-scripts",
+    "tsBuildInfoFile": "../dist-scripts/.tsbuildinfo"
+  },
+  "include": ["acceptance/**/*.ts", "package-desktop.ts", "package-extension.ts"],
+  "references": [
+    { "path": "../packages/desktop" },
+    { "path": "../tests" }
+  ]
+}

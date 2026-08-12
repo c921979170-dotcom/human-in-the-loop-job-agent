@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/desktop" },
+    { "path": "./packages/extension" },
+    { "path": "./tests" },
+    { "path": "./scripts" }
+  ]
+}

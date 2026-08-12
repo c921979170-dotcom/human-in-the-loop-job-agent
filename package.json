@@ -1,0 +1,47 @@
+{
+  "name": "human-in-the-loop-job-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first, fail-closed job application agent with explicit human approval.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -b --pretty false",
+    "build:desktop": "npm run build --workspace @boss-auto/desktop",
+    "build:extension": "npm run build --workspace @boss-auto/extension",
+    "pretest:e2e": "npm run build:extension && npm run build:desktop",
+    "test:e2e": "playwright test",
+    "package": "npm run test:e2e && npm run package:extension && npm run package:desktop",
+    "package:extension": "npm run build:extension && tsx scripts/package-extension.ts",
+    "package:desktop": "npm run build:desktop && tsx scripts/package-desktop.ts",
+    "acceptance:ollama": "npm run typecheck && tsx scripts/acceptance/check-ollama.ts",
+    "acceptance:read-only-report": "tsx scripts/acceptance/read-only-report.ts",
+    "acceptance:model-quality": "tsx scripts/acceptance/model-quality.ts",
+    "acceptance:model-quality:live": "tsx scripts/acceptance/run-model-quality.ts",
+    "acceptance:audit": "tsx scripts/acceptance/audit.ts",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "^1.61.1",
+    "@types/archiver": "^8.0.0",
+    "@types/node": "^24.10.0",
+    "@vitest/coverage-v8": "4.1.10",
+    "archiver": "^8.0.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "10.7.0",
+    "tsx": "^4.23.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.64.0",
+    "vitest": "4.1.10"
+  }
+}

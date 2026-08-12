@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS 投递控制台连接器",
+  "version": "0.1.0",
+  "description": "在用户明确启动后读取公开职位信息，并连接本机投递控制台。",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://www.zhipin.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
